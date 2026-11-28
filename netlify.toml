@@ -1,0 +1,13 @@
+[build]
+  publish = "public"
+  command = "npm run build"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Private beat files never live in the public site folder.
+[[headers]]
+  for = "/beats.json"
+  [headers.values]
+    Cache-Control = "no-cache"

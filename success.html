@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your beats · Retroboom Beats</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600&family=Wix+Madefor+Text:wght@400;500&display=swap">
+<style>
+  :root { --fg: #111; --muted: #707070; --line: #e6e6e6; }
+  body { margin: 0; background: #fff; color: var(--fg); font: 16px/1.6 "Wix Madefor Text", "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 72px 16px; }
+  a.home { font: 600 17px "Wix Madefor Display", Arial, sans-serif; text-decoration: none; color: inherit; letter-spacing: .02em; }
+  h1 { font: 500 40px/1.1 "Wix Madefor Display", Arial, sans-serif; margin: 48px 0 8px; }
+  p.muted { color: var(--muted); margin: 0 0 32px; }
+  .item { border-top: 1px solid var(--line); padding: 20px 0; }
+  .item b { font: 500 20px "Wix Madefor Display", Arial, sans-serif; }
+  .item small { display: block; color: var(--muted); }
+  .files { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .files a { border: 1px solid var(--fg); padding: 9px 18px; text-decoration: none; color: var(--fg); font-size: 14px; }
+  .files a:hover { background: var(--fg); color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <a class="home" href="/">RETROBOOM BEATS</a>
+  <h1 id="h">Loading your order…</h1>
+  <p class="muted" id="sub"></p>
+  <div id="items"></div>
+  <p class="muted" style="margin-top:32px">Credit every release "Prod. by Retroboom Beats". Keep this page's link: your downloads work from it.</p>
+</main>
+<script>
+  const id = new URLSearchParams(location.search).get('session_id');
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  fetch('/.netlify/functions/order?session_id=' + encodeURIComponent(id || ''))
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(o => {
+      document.getElementById('h').textContent = 'Thank you. Your beats are ready.';
+      document.getElementById('sub').textContent = o.email ? 'A receipt was sent to ' + o.email + '.' : '';
+      document.getElementById('items').innerHTML = o.items.map(it => `<div class="item"><b>${esc(it.title)}</b><small>${esc(it.license)}</small><div class="files">${it.files.map(f => `<a href="/.netlify/functions/download?session_id=${encodeURIComponent(id)}&beat=${encodeURIComponent(it.beat)}&file=${encodeURIComponent(f)}">Download ${esc(f.replace('beat.', '').toUpperCase())}</a>`).join('')}</div></div>`).join('');
+    })
+    .catch(() => {
+      document.getElementById('h').textContent = 'We could not find that order.';
+      document.getElementById('sub').textContent = 'If you just paid, refresh in a few seconds. Still stuck? Message @retroboombeats.';
+    });
+</script>
+</body>
+</html>

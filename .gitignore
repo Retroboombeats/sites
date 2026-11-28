@@ -1,0 +1,8 @@
+node_modules/
+public/
+.netlify/
+.env
+# Private beat files are delivered from private storage, never committed.
+beats/*/beat.mp3
+beats/*/beat.wav
+beats/*/stems.zip

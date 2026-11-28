@@ -1,0 +1,16 @@
+[
+  {
+    "id": "lagos-sundown",
+    "title": "Lagos Sundown",
+    "genre": "Afrobeats",
+    "bpm": 104,
+    "key": "A min",
+    "tags": [
+      "warm",
+      "guitar"
+    ],
+    "art": "beats/lagos-sundown/art.jpg",
+    "preview": "beats/lagos-sundown/preview.mp3",
+    "released": "2026-11-28"
+  }
+]

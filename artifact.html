@@ -1,0 +1,377 @@
+<title>Retroboom Beats</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Retroboom Beats: songs, projects and a beat marketplace. Afrobeats, drill, hip hop and R&B.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700&family=Wix+Madefor+Text:wght@400;500;600&display=swap">
+<style>
+/* Layout: Wix-style minimal. White page, black type, wide margins, thin rules, one quiet accent. Songs, then Beats. */
+:root {
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #707070;
+  --line: #e6e6e6;
+  --soft: #f5f5f3;
+  --accent: #1db954;   /* Spotify green, used only on play/listen cues */
+  --display: "Wix Madefor Display", "Helvetica Neue", Arial, sans-serif;
+  --body: "Wix Madefor Text", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+p { margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.kicker { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+section { padding-block: clamp(64px, 10vw, 120px); }
+section + section { border-top: 1px solid var(--line); }
+.sec-head { text-align: center; margin-bottom: 48px; display: grid; gap: 10px; justify-items: center; }
+.sec-head h2 { font-size: clamp(34px, 5vw, 52px); }
+.sec-head p { color: var(--muted); max-width: 48ch; }
+
+/* Header */
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; gap: 24px; padding-block: 18px; }
+.logo { font-family: var(--display); font-weight: 600; font-size: 19px; text-decoration: none; letter-spacing: .02em; white-space: nowrap; }
+nav.main { display: flex; gap: 28px; margin-left: auto; }
+nav.main a { text-decoration: none; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+nav.main a:hover { color: var(--muted); }
+.cart-btn { background: none; border: 0; font: 500 13px var(--body); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; color: var(--fg); padding: 0; }
+@media (max-width: 680px) { header.top .wrap { gap: 14px; } nav.main { gap: 14px; } nav.main a.opt { display: none; } .logo { font-size: 16px; letter-spacing: 0; } nav.main a, .cart-btn { letter-spacing: .06em; } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 500 14px var(--body); letter-spacing: .06em; padding: 14px 30px; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); cursor: pointer; text-decoration: none; transition: background .2s, color .2s; white-space: nowrap; }
+.btn:hover { background: var(--bg); color: var(--fg); }
+.btn.line { background: transparent; color: var(--fg); }
+.btn.line:hover { background: var(--fg); color: var(--bg); }
+.btn.sm { padding: 9px 18px; font-size: 13px; }
+
+/* Offer strip */
+.offer { background: var(--fg); color: var(--bg); text-align: center; font-size: 13px; letter-spacing: .08em; }
+.offer .wrap { padding-block: 9px; }
+
+/* Hero */
+.hero { text-align: center; padding-block: clamp(80px, 14vw, 170px); }
+.hero h1 { font-size: clamp(48px, 9vw, 112px); font-weight: 500; line-height: 1; letter-spacing: -.03em; }
+.hero p { margin-top: 20px; color: var(--muted); font-size: 18px; }
+.hero p.credits { margin-top: 10px; font-size: 14px; }
+.hero .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
+
+/* Spotify embed slots */
+.embed { width: 100%; border: 0; border-radius: 12px; display: block; }
+.embed-ph { border-radius: 12px; background: #181818; color: #fff; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px; min-height: 152px; }
+.embed-ph.compact { min-height: 80px; padding: 10px 14px 10px 10px; }
+.embed-ph .art { width: 120px; aspect-ratio: 1; max-width: 100%; border-radius: 6px; }
+.embed-ph.compact .art { width: 60px; }
+.embed-ph b { display: block; font-family: var(--display); font-weight: 600; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.embed-ph small { color: #b3b3b3; font-size: 13px; display: block; }
+.embed-ph .sp { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; color: #000; }
+.embed-ph .sp svg { width: 16px; height: 16px; }
+button.sp { border: 0; cursor: pointer; }
+img.art { object-fit: cover; display: block; }
+.pbar { height: 3px; background: #ffffff26; border-radius: 2px; margin-top: 8px; overflow: hidden; }
+.pbar i { display: block; height: 100%; width: 0; background: var(--accent); }
+@media (max-width: 480px) { .embed-ph .art { width: 84px; } }
+
+/* Songs */
+.songs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 40px 32px; }
+.song { display: grid; gap: 14px; min-width: 0; }
+.song:first-child { grid-column: 1 / -1; }
+.song h3 { font-size: 22px; }
+.song .meta { font-size: 14px; color: var(--muted); }
+
+/* Beats */
+.filters { display: flex; justify-content: center; gap: 8px 26px; flex-wrap: wrap; margin-bottom: 36px; }
+.chip { background: none; border: 0; border-bottom: 1px solid transparent; padding: 4px 0; font: 500 13px var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); cursor: pointer; }
+.chip[aria-pressed="true"] { color: var(--fg); border-bottom-color: var(--fg); }
+.beats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 40px 32px; }
+.beat { display: grid; gap: 14px; min-width: 0; }
+.beat-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.beat-row h3 { font-size: 20px; }
+.beat-row .meta { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Licenses */
+.plans { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line); }
+.plan { padding: 28px 20px; display: grid; gap: 10px; align-content: start; border-right: 1px solid var(--line); text-align: center; }
+.plan:last-child { border-right: 0; }
+.plan h3 { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; font-family: var(--body); font-weight: 500; }
+.plan .price { font-family: var(--display); font-size: 40px; font-weight: 500; line-height: 1.1; }
+.plan ul { list-style: none; margin: 0; padding: 0; color: var(--muted); font-size: 14px; display: grid; gap: 4px; }
+.plan.hot { background: var(--soft); }
+.plan .tag { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+@media (max-width: 900px) { .plans { grid-template-columns: 1fr 1fr; } .plan { border-bottom: 1px solid var(--line); } }
+@media (max-width: 480px) { .plans { grid-template-columns: 1fr; } .plan { border-right: 0; } }
+.plans-note { text-align: center; margin-top: 20px; font-size: 14px; color: var(--muted); }
+
+/* Contact */
+.contact { max-width: 640px; margin: 0 auto; }
+form.brief { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+form.brief .full { grid-column: 1 / -1; }
+@media (max-width: 560px) { form.brief { grid-template-columns: 1fr; } }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label { font-size: 13px; color: var(--muted); }
+.field input, .field select, .field textarea { background: transparent; border: 0; border-bottom: 1px solid #bdbdbd; color: var(--fg); font: 400 16px var(--body); padding: 8px 0; width: 100%; border-radius: 0; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom-color: var(--fg); }
+.field textarea { min-height: 90px; resize: vertical; }
+.form-status { grid-column: 1 / -1; font-size: 14px; text-align: center; }
+.socials { display: flex; justify-content: center; gap: 10px 26px; flex-wrap: wrap; margin-top: 48px; }
+.socials a { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.socials a:hover { color: var(--muted); }
+
+footer { border-top: 1px solid var(--line); padding-block: 32px; font-size: 13px; color: var(--muted); text-align: center; }
+
+/* Overlays */
+.overlay { position: fixed; inset: 0; z-index: 40; background: #ffffffd9; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.sheet { background: var(--bg); border: 1px solid var(--line); width: min(460px, 100%); max-height: 100%; overflow: auto; padding: 28px; display: grid; gap: 14px; box-shadow: 0 24px 60px #0000001a; }
+.sheet-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.sheet-head h3 { font-size: 24px; }
+.x { background: none; border: 0; color: var(--muted); font-size: 24px; cursor: pointer; line-height: 1; }
+.tier { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.tier input { accent-color: var(--fg); }
+.tier small { display: block; color: var(--muted); font-size: 13px; }
+.ci { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ci small { display: block; color: var(--muted); }
+.ci .rm { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 13px; text-decoration: underline; }
+.total { display: flex; justify-content: space-between; font-weight: 600; font-size: 18px; }
+.notice { font-size: 14px; color: var(--muted); }
+.sheet .btn { width: 100%; }
+</style>
+
+<div class="offer"><div class="wrap">Buy 2 beats, get 1 free</div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">RETROBOOM BEATS</a>
+    <nav class="main" aria-label="Main">
+      <a href="#songs">Songs</a><a href="#beats">Beats</a><a class="opt" href="#licenses">Licenses</a><a class="opt" href="#contact">Contact</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" type="button">Cart (<span id="cartCount">0</span>)</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Producer · Lagos to London</p>
+      <h1 style="margin-top:18px">Retroboom Beats</h1>
+      <p>Afrobeats · Amapiano · Afro House · Afro Soul</p>
+      <p class="credits">Worked with Burna Boy, Victony, Bella Shmurda, T.I Blaze, DJ Big N and BadBoy Tim</p>
+      <div class="ctas"><a class="btn" href="#beats">Buy beats</a><a class="btn line" href="#songs">Listen to songs</a></div>
+    </div>
+  </section>
+
+  <section id="songs">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">Songs</p><h2>Projects</h2><p>Singles and EPs, streaming now.</p></div>
+      <div class="songs" id="songs-list"></div>
+    </div>
+  </section>
+
+  <section id="beats">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">Beats</p><h2>Marketplace</h2><p>Listen, pick a license, download instantly.</p></div>
+      <div class="filters" id="chips" role="group" aria-label="Filter by genre"></div>
+      <div class="beats" id="beats-list"></div>
+    </div>
+  </section>
+
+  <section id="licenses">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">Licenses</p><h2>Pricing</h2></div>
+      <div class="plans" id="plans"></div>
+      <p class="plans-note">Buy 2 beats, get 1 free. Applied at checkout.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">Contact</p><h2>Work with me</h2><p>Custom beats, production, mixing and mastering.</p></div>
+      <div class="contact">
+        <form class="brief" id="brief" novalidate>
+          <div class="field"><label for="f-name">Name</label><input id="f-name" autocomplete="name"></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email"></div>
+          <div class="field full"><label for="f-type">Project</label><select id="f-type"><option>Custom beat</option><option>Exclusive beat purchase</option><option>Mixing &amp; mastering</option><option>Song production</option><option>Something else</option></select></div>
+          <div class="field full"><label for="f-msg">Message</label><textarea id="f-msg"></textarea></div>
+          <div class="full" style="text-align:center"><button class="btn" type="submit">Send</button></div>
+          <p class="form-status" id="formStatus" hidden></p>
+        </form>
+        <nav class="socials" id="socials" aria-label="Social links"></nav>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Retroboom Beats</div></footer>
+
+<div class="overlay" id="licModal" hidden role="dialog" aria-modal="true" aria-labelledby="licTitle">
+  <div class="sheet">
+    <div class="sheet-head"><div><p class="kicker">Choose license</p><h3 id="licTitle"></h3></div><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div id="tierList"></div>
+    <button class="btn" id="addCart" type="button">Add to cart</button>
+  </div>
+</div>
+
+<div class="overlay" id="cartModal" hidden role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="sheet">
+    <div class="sheet-head"><h3 id="cartTitle">Cart</h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div id="cartItems"></div>
+    <div class="total"><span>Total</span><span id="cartTotal">$0</span></div>
+    <button class="btn" id="checkout" type="button">Checkout</button>
+    <p class="notice" id="checkoutNote" hidden>Checkout isn't connected yet. On the live site this opens secure payment and emails your files.</p>
+  </div>
+</div>
+
+<script>
+(() => {
+  /* ================= EDIT HERE =================
+     Paste a Spotify link for each album, single or beat
+     (Spotify app: Share > Copy link). Leave '' until you have it. */
+  const SONGS = [
+    { title:'Cabana', type:'Single', year:'2026', spotify:'https://open.spotify.com/album/5UvvXakUMkv0h3BJYn42cW' },
+    { title:'Uno', type:'Single', year:'2024', spotify:'https://open.spotify.com/album/71M5ifmHt5hT64gnZGLAok' },
+    { title:'Wild Szn', type:'Single', year:'2024', spotify:'https://open.spotify.com/album/7cI5rb26vwVAjpzz7a73go' },
+    { title:'Water', type:'Single', year:'2024', spotify:'https://open.spotify.com/album/11cVzogrTe8FzvlZwy9myT' },
+    { title:'Orange', type:'EP', year:'2022', tracks:'Bleus, Focus, Flash, Strange', spotify:'https://open.spotify.com/album/2TY6y5PYYyG4PgZDPIKXrz' },
+  ];
+  let BEATS = [
+    { id:'lagos', title:'Lagos Sundown', genre:'Afrobeats', bpm:104, key:'A min', spotify:'' },
+    { id:'drift', title:'Amapiano Drift', genre:'Afro fusion', bpm:112, key:'F min', spotify:'' },
+    { id:'peckham', title:'Peckham Smoke', genre:'Drill', bpm:142, key:'C# min', spotify:'' },
+    { id:'gold', title:'Gold Teeth', genre:'Hip hop', bpm:90, key:'D min', spotify:'' },
+    { id:'lantern', title:'Trap Lantern', genre:'Hip hop', bpm:140, key:'E min', spotify:'' },
+    { id:'velvet', title:'Velvet Calls', genre:'R&B', bpm:72, key:'Eb maj', spotify:'' },
+  ];
+  const SOCIALS = [
+    { name:'Instagram', url:'https://www.instagram.com/retroboombeats' },
+    { name:'Spotify', url:'https://open.spotify.com/artist/5qHf0qJjU3srVho1e0CcAg' },
+    { name:'YouTube', url:'https://www.youtube.com/@retroboombeats' },
+    { name:'TikTok', url:'https://www.tiktok.com/@retroboombeats' },
+    { name:'SoundCloud', url:'https://soundcloud.com/retroboombeats' },
+  ];
+  const TIERS = [
+    { id:'mp3', name:'MP3 Lease', price:29, pts:['MP3', '100k streams'] },
+    { id:'wav', name:'WAV Lease', price:49, pts:['MP3 + WAV', '250k streams'] },
+    { id:'stems', name:'Trackout', price:99, pts:['WAV + stems', '500k streams'], hot:true },
+    { id:'unl', name:'Unlimited', price:199, pts:['WAV + stems', 'Unlimited streams'] },
+    { id:'excl', name:'Exclusive', price:null, pts:['Full rights', 'Removed from store'] },
+  ];
+  /* ============================================ */
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  // The live site sets window.RBB_LIVE = true so real Spotify players load.
+  // In this preview, other sites can't be embedded, so a stand-in card shows instead.
+  const LIVE = window.RBB_LIVE === true;
+  const embedUrl = u => { const m = /open\.spotify\.com\/(?:intl-[a-z]+\/)?(album|track|playlist|artist)\/([A-Za-z0-9]+)/.exec(u || ''); return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator` : null; };
+  const ART = [['#f2a65a','#c4452f'], ['#6c8cbf','#1f2a44'], ['#9bc49a','#2e4a3a'], ['#d9a5c4','#5a2a4a'], ['#e8d48a','#7a5a20'], ['#a0a0a0','#2a2a2a']];
+  const icPlay = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>';
+  function player(item, sub, i, compact) {
+    const src = embedUrl(item.spotify);
+    if (LIVE && src) return `<iframe class="embed" src="${src}" height="${compact ? 152 : 352}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="${esc(item.title)} on Spotify"></iframe>`;
+    const g = ART[i % ART.length];
+    const art = item.art ? `<img class="art" src="${esc(item.art)}" alt="" loading="lazy">` : `<div class="art" style="background:linear-gradient(140deg, ${g[0]}, ${g[1]})"></div>`;
+    if (item.preview) return `<div class="embed-ph${compact ? ' compact' : ''}">${art}<div style="min-width:0"><b>${esc(item.title)}</b><small>Retroboom Beats</small><small>${esc(sub)}</small><div class="pbar"><i data-bar="${esc(item.id)}"></i></div></div><button class="sp" type="button" data-prev="${esc(item.id)}" aria-label="Play preview of ${esc(item.title)}">${icPlay}</button></div>`;
+    const inner = `${art}<div style="min-width:0"><b>${esc(item.title)}</b><small>Retroboom Beats</small><small>${esc(sub)}</small></div><span class="sp">${icPlay}</span>`;
+    return item.spotify ? `<a class="embed-ph" href="${esc(item.spotify)}" target="_blank" rel="noopener" style="text-decoration:none">${inner}</a>` : `<div class="embed-ph">${inner}</div>`;
+  }
+
+  $('#songs-list').innerHTML = SONGS.map((s, i) => `<article class="song">${player(s, s.spotify ? 'Play on Spotify' : 'Spotify link coming', i)}<div><h3>${esc(s.title)}</h3><p class="meta">${s.type} · ${s.year}${s.tracks ? ' · ' + esc(s.tracks) : ''}</p></div></article>`).join('');
+
+  if (LIVE) BEATS = []; // the live site shows only real beats from beats.json
+  let genre = 'All';
+  function renderChips() { genre = 'All'; $('#chips').innerHTML = ['All', ...new Set(BEATS.map(b => b.genre))].map(g => `<button class="chip" type="button" aria-pressed="${g === 'All'}" data-g="${esc(g)}">${esc(g)}</button>`).join(''); }
+  renderChips();
+  $('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; genre = b.dataset.g; document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); renderBeats(); });
+  function renderBeats() {
+    if (!BEATS.length) { $('#beats-list').innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted)">New beats are dropping soon. Follow on Instagram to hear them first.</p>'; return; }
+    $('#beats-list').innerHTML = BEATS.map((b, i) => [b, i]).filter(([b]) => genre === 'All' || b.genre === genre).map(([b, i]) => `<article class="beat">${player(b, `${b.bpm} BPM · ${b.key}`, i + 2, true)}<div class="beat-row"><div><h3>${esc(b.title)}</h3><p class="meta">${esc(b.genre)} · ${b.bpm} BPM · ${esc(b.key)}${b.tags && b.tags.length ? ' · ' + b.tags.map(esc).join(', ') : ''}</p></div><button class="btn sm" type="button" data-buy="${b.id}">Buy from $29</button></div></article>`).join('');
+  }
+  $('#beats-list').addEventListener('click', e => {
+    const b = e.target.closest('[data-buy]'); if (b) openLicense(BEATS.find(x => x.id === b.dataset.buy));
+    const p = e.target.closest('[data-prev]'); if (p) togglePreview(BEATS.find(x => x.id === p.dataset.prev), p);
+  });
+  /* Tagged MP3 previews from the upload pipeline: one shared audio element */
+  const audio = new Audio(); let playingId = null;
+  const icPause = '<svg viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2.5" width="3.5" height="11"/><rect x="9.5" y="2.5" width="3.5" height="11"/></svg>';
+  function setBtns() { document.querySelectorAll('[data-prev]').forEach(x => { const on = x.dataset.prev === playingId && !audio.paused; x.innerHTML = on ? icPause : icPlay; x.setAttribute('aria-label', (on ? 'Pause' : 'Play') + ' preview'); }); }
+  function togglePreview(beat, btn) {
+    if (playingId === beat.id && !audio.paused) { audio.pause(); setBtns(); return; }
+    if (playingId !== beat.id) { audio.src = beat.preview; playingId = beat.id; }
+    audio.play().catch(() => {}); setBtns();
+  }
+  audio.addEventListener('timeupdate', () => { const bar = document.querySelector(`[data-bar="${playingId}"]`); if (bar && audio.duration) bar.style.width = (audio.currentTime / audio.duration * 100) + '%'; });
+  audio.addEventListener('ended', setBtns); audio.addEventListener('pause', setBtns);
+
+  $('#plans').innerHTML = TIERS.map(t => `<div class="plan${t.hot ? ' hot' : ''}">${t.hot ? '<span class="tag">Most popular</span>' : ''}<h3>${t.name}</h3><div class="price">${t.price == null ? 'Offer' : '$' + t.price}</div><ul>${t.pts.map(p => `<li>${p}</li>`).join('')}</ul></div>`).join('');
+  $('#socials').innerHTML = SOCIALS.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.name}</a>`).join('');
+
+  /* License picker + cart */
+  let licBeat = null, cart = [];
+  try { cart = JSON.parse(localStorage.getItem('rbb-cart') || '[]').filter(c => BEATS.some(b => b.id === c.beat)); } catch (e) { cart = []; }
+  const save = () => { try { localStorage.setItem('rbb-cart', JSON.stringify(cart)); } catch (e) {} };
+  function openModal(el) { el.hidden = false; const f = el.querySelector('input:checked, button.x'); f && f.focus(); }
+  function closeModals() { document.querySelectorAll('.overlay').forEach(o => o.hidden = true); }
+  document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o || e.target.closest('[data-close]')) closeModals(); }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
+  function openLicense(b) {
+    licBeat = b; $('#licTitle').textContent = b.title;
+    $('#tierList').innerHTML = TIERS.filter(t => b.stems !== false || !['stems', 'unl'].includes(t.id)).map(t => `<label class="tier"><input type="radio" name="tier" id="tier-${t.id}" value="${t.id}" ${t.id === 'wav' ? 'checked' : ''}><span>${t.name}<small>${t.pts.join(' · ')}</small></span><span>${t.price == null ? 'Offer' : '$' + t.price}</span></label>`).join('');
+    updateLic(); openModal($('#licModal'));
+  }
+  const selTier = () => TIERS.find(t => t.id === ($('#tierList input:checked') || {}).value);
+  function updateLic() { const t = selTier(); $('#addCart').textContent = t.price == null ? 'Make an offer' : `Add to cart · $${t.price}`; }
+  $('#tierList').addEventListener('change', updateLic);
+  $('#addCart').addEventListener('click', () => {
+    const t = selTier();
+    if (t.price == null) { closeModals(); $('#f-type').value = 'Exclusive beat purchase'; $('#f-msg').value = `Exclusive rights to "${licBeat.title}". My offer: `; location.hash = 'contact'; return; }
+    cart = cart.filter(c => c.beat !== licBeat.id); cart.push({ beat: licBeat.id, tier: t.id }); save(); closeModals(); openCart();
+  });
+  function renderCart() {
+    $('#cartCount').textContent = cart.length;
+    let html = cart.length ? cart.map((c, i) => { const b = BEATS.find(x => x.id === c.beat), t = TIERS.find(x => x.id === c.tier); return b && t ? `<div class="ci"><span>${esc(b.title)}<small>${t.name}</small></span><span>$${t.price}</span><button class="rm" type="button" data-i="${i}">Remove</button></div>` : ''; }).join('') : '<p class="notice">Your cart is empty.</p>';
+    const prices = cart.map(c => (TIERS.find(t => t.id === c.tier) || {}).price || 0).sort((a, b) => a - b);
+    const free = prices.slice(0, Math.floor(prices.length / 3)).reduce((s, p) => s + p, 0);
+    const sum = prices.reduce((s, p) => s + p, 0) - free;
+    if (free) html += `<div class="ci"><span>Buy 2, get 1 free</span><span>-$${free}</span><span></span></div>`;
+    else if (prices.length % 3 === 2) html += `<p class="notice" style="margin-top:10px">Add 1 more beat and it's free.</p>`;
+    $('#cartItems').innerHTML = html;
+    $('#cartTotal').textContent = '$' + sum;
+    $('#checkout').textContent = cart.length ? `Checkout · $${sum}` : 'Checkout';
+    $('#checkout').disabled = !cart.length; $('#checkoutNote').hidden = true;
+  }
+  $('#cartItems').addEventListener('click', e => { const r = e.target.closest('.rm'); if (!r) return; cart.splice(+r.dataset.i, 1); save(); renderCart(); });
+  function openCart() { renderCart(); openModal($('#cartModal')); }
+  $('#cartBtn').addEventListener('click', openCart);
+  $('#checkout').addEventListener('click', async () => {
+    if (!LIVE) { $('#checkoutNote').hidden = false; return; }
+    const btn = $('#checkout'), label = btn.textContent; btn.disabled = true; btn.textContent = 'Opening secure checkout…';
+    try {
+      const r = await fetch('/.netlify/functions/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: cart }) });
+      const d = await r.json();
+      if (!r.ok || !d.url) throw new Error(d.error || 'Checkout failed');
+      location.href = d.url;
+    } catch (e) {
+      btn.disabled = false; btn.textContent = label;
+      $('#checkoutNote').textContent = 'Checkout could not open. Please try again in a moment.'; $('#checkoutNote').hidden = false;
+    }
+  });
+
+  $('#brief').addEventListener('submit', e => {
+    e.preventDefault();
+    const st = $('#formStatus'), name = $('#f-name').value.trim(), email = $('#f-email').value.trim();
+    st.hidden = false;
+    st.textContent = (!name || !/^\S+@\S+\.\S+$/.test(email)) ? 'Add your name and a valid email.' : `Thanks ${name}. Preview only, so nothing was sent.`;
+  });
+
+  renderBeats(); renderCart();
+  // Beats feed: the upload pipeline writes beats.json next to this page.
+  // Each entry: { id, title, genre, bpm, key, tags[], art: "beats/<id>/art.jpg", preview: "beats/<id>/preview.mp3", released: "YYYY-MM-DD", stems?: false hides stem tiers, spotify? }
+  // Untagged MP3, WAV and stems live in private storage at beats/<id>/beat.mp3, beat.wav, stems.zip and are delivered after payment.
+  fetch('beats.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(list => {
+    if (Array.isArray(list) && list.length) { BEATS = list.slice().sort((a, b) => String(b.released || '').localeCompare(String(a.released || ''))); renderChips(); renderBeats(); renderCart(); }
+  }).catch(() => {});
+})();
+</script>
