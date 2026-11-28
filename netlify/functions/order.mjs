@@ -1,5 +1,5 @@
 // GET ?session_id=... -> the paid order's beats and the files each license unlocks.
-import { TIERS, stripe, loadBeats, json } from './_shared.mjs';
+import { TIERS, stripe, loadBeats, json, safe } from './_shared.mjs';
 
 export async function paidCart(sessionId) {
   if (!/^cs_[A-Za-z0-9_]+$/.test(sessionId || '')) return null;
@@ -8,11 +8,11 @@ export async function paidCart(sessionId) {
   return { cart: JSON.parse(s.metadata.cart || '[]'), email: s.customer_details?.email || '' };
 }
 
-export default async (req) => {
+export default safe(async (req) => {
   const id = new URL(req.url).searchParams.get('session_id');
   const order = await paidCart(id).catch(() => null);
   if (!order) return json(404, { error: 'Order not found or not paid yet' });
-  const beats = await loadBeats();
+  const beats = await loadBeats(req);
   return json(200, {
     email: order.email,
     items: order.cart.map(([beatId, tierId]) => ({
@@ -22,4 +22,4 @@ export default async (req) => {
       files: (TIERS[tierId]?.files || []).filter(f => f !== 'stems.zip' || beats.get(beatId)?.stems !== false),
     })),
   });
-};
+});

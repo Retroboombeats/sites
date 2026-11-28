@@ -11,11 +11,12 @@ export const TIERS = {
 
 export const stripe = () => new Stripe(process.env.STRIPE_SECRET_KEY);
 
-export const siteUrl = () => (process.env.SITE_URL || process.env.URL || '').replace(/\/$/, '');
+// The site's own address, taken from the incoming request so it keeps working when the domain changes.
+export const siteUrl = (req) => (req ? new URL(req.url).origin : (process.env.URL || process.env.SITE_URL || '')).replace(/\/$/, '');
 
 // beats.json is published with the site by the upload pipeline.
-export async function loadBeats() {
-  const r = await fetch(`${siteUrl()}/beats.json`, { headers: { 'cache-control': 'no-cache' } });
+export async function loadBeats(req) {
+  const r = await fetch(`${siteUrl(req)}/beats.json`, { headers: { 'cache-control': 'no-cache' } });
   if (!r.ok) throw new Error('Beat catalogue unavailable');
   const list = await r.json();
   return new Map(list.map(b => [b.id, b]));
@@ -28,3 +29,8 @@ export function freeIndexes(items) {
 }
 
 export const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+
+// Wraps a handler so errors return a short message instead of a stack trace.
+export const safe = (fn) => async (req) => {
+  try { return await fn(req); } catch (e) { console.error(e); return json(500, { error: 'Something went wrong. Please try again.' }); }
+};
