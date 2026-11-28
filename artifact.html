@@ -40,8 +40,9 @@ header.top .wrap { display: flex; align-items: center; gap: 24px; padding-block:
 nav.main { display: flex; gap: 28px; margin-left: auto; }
 nav.main a { text-decoration: none; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
 nav.main a:hover { color: var(--muted); }
-.cart-btn { background: none; border: 0; font: 500 13px var(--body); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; color: var(--fg); padding: 0; }
-@media (max-width: 680px) { header.top .wrap { gap: 14px; } nav.main { gap: 14px; } nav.main a.opt { display: none; } .logo { font-size: 16px; letter-spacing: 0; } nav.main a, .cart-btn { letter-spacing: .06em; } }
+.cart-btn { background: none; border: 0; font: 500 13px var(--body); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; color: var(--fg); padding: 0; white-space: nowrap; }
+@media (max-width: 680px) { header.top .wrap { gap: 14px; } nav.main { gap: 14px; } nav.main a.opt { display: none; } .logo { font-size: 15px; letter-spacing: 0; white-space: nowrap; } nav.main a, .cart-btn { letter-spacing: .06em; } }
+@media (max-width: 400px) { header.top .wrap, nav.main { gap: 12px; } nav.main a[href="#songs"] { display: none; } }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 500 14px var(--body); letter-spacing: .06em; padding: 14px 30px; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); cursor: pointer; text-decoration: none; transition: background .2s, color .2s; white-space: nowrap; }
 .btn:hover { background: var(--bg); color: var(--fg); }
@@ -53,12 +54,33 @@ nav.main a:hover { color: var(--muted); }
 .offer { background: var(--fg); color: var(--bg); text-align: center; font-size: 13px; letter-spacing: .08em; }
 .offer .wrap { padding-block: 9px; }
 
-/* Hero */
-.hero { text-align: center; padding-block: clamp(80px, 14vw, 170px); }
-.hero h1 { font-size: clamp(48px, 9vw, 112px); font-weight: 500; line-height: 1; letter-spacing: -.03em; }
-.hero p { margin-top: 20px; color: var(--muted); font-size: 18px; }
-.hero p.credits { margin-top: 10px; font-size: 14px; }
-.hero .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
+/* Hero: full-bleed photo, name over it */
+.hero { position: relative; min-height: min(86vh, 760px); display: flex; align-items: flex-end; color: #fff; background: #1a1a1a url('img/hero.jpg') center / cover no-repeat; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #00000014 30%, #000000b3 100%); }
+.hero .wrap { position: relative; width: 100%; padding-block: 0 clamp(48px, 8vw, 96px); }
+.hero .kicker { color: #ffffffcc; }
+.hero h1 { font-size: clamp(52px, 10vw, 128px); font-weight: 500; line-height: .95; letter-spacing: -.035em; margin-top: 14px; }
+.hero p.tag { margin-top: 16px; font-size: 18px; color: #ffffffd9; }
+.hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+.hero .btn { background: #fff; color: #111; border-color: #fff; }
+.hero .btn:hover { background: transparent; color: #fff; }
+.hero .btn.line { background: transparent; color: #fff; border-color: #fff; }
+.hero .btn.line:hover { background: #fff; color: #111; }
+section.hero + section { border-top: 0; }
+
+/* About */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 80px); align-items: center; }
+.about img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: var(--soft); }
+.about h2 { font-size: clamp(34px, 5vw, 52px); }
+.about p { color: var(--muted); margin-top: 18px; max-width: 46ch; }
+.about .credits { color: var(--fg); font-size: 15px; }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: clamp(48px, 7vw, 88px); }
+.gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: var(--soft); transition: opacity .2s; }
+.gallery a:hover img { opacity: .85; }
+@media (max-width: 640px) { .gallery { grid-template-columns: 1fr 1fr; } }
+.ig-link { text-align: center; margin-top: 20px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.ig-link a { text-decoration: none; border-bottom: 1px solid var(--fg); padding-bottom: 2px; }
 
 /* Spotify embed slots */
 .embed { width: 100%; border: 0; border-radius: 12px; display: block; }
@@ -146,20 +168,27 @@ footer { border-top: 1px solid var(--line); padding-block: 32px; font-size: 13px
   <div class="wrap">
     <a class="logo" href="#top">RETROBOOM BEATS</a>
     <nav class="main" aria-label="Main">
-      <a href="#songs">Songs</a><a href="#beats">Beats</a><a class="opt" href="#licenses">Licenses</a><a class="opt" href="#contact">Contact</a>
+      <a href="#beats">Beats</a><a href="#songs">Music</a><a class="opt" href="#about">About</a><a class="opt" href="#contact">Contact</a>
     </nav>
     <button class="cart-btn" id="cartBtn" type="button">Cart (<span id="cartCount">0</span>)</button>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero">
+  <section class="hero" aria-label="Retroboom Beats">
     <div class="wrap">
       <p class="kicker">Producer · Lagos to London</p>
-      <h1 style="margin-top:18px">Retroboom Beats</h1>
-      <p>Afrobeats · Amapiano · Afro House · Afro Soul</p>
-      <p class="credits">Worked with Burna Boy, Victony, Bella Shmurda, T.I Blaze, DJ Big N and BadBoy Tim</p>
-      <div class="ctas"><a class="btn" href="#beats">Buy beats</a><a class="btn line" href="#songs">Listen to songs</a></div>
+      <h1>Retroboom Beats</h1>
+      <p class="tag">Afrobeats · Amapiano · Afro House · Afro Soul</p>
+      <div class="ctas"><a class="btn" href="#beats">Buy beats</a><a class="btn line" href="#songs">Listen</a></div>
+    </div>
+  </section>
+
+  <section id="beats">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">Beats</p><h2>Marketplace</h2><p>Listen, pick a license, download instantly.</p></div>
+      <div class="filters" id="chips" role="group" aria-label="Filter by genre"></div>
+      <div class="beats" id="beats-list"></div>
     </div>
   </section>
 
@@ -170,11 +199,25 @@ footer { border-top: 1px solid var(--line); padding-block: 32px; font-size: 13px
     </div>
   </section>
 
-  <section id="beats">
+
+  <section id="about">
     <div class="wrap">
-      <div class="sec-head"><p class="kicker">Beats</p><h2>Marketplace</h2><p>Listen, pick a license, download instantly.</p></div>
-      <div class="filters" id="chips" role="group" aria-label="Filter by genre"></div>
-      <div class="beats" id="beats-list"></div>
+      <div class="about">
+        <img src="img/about.jpg" alt="Retroboom Beats in the studio" loading="lazy">
+        <div>
+          <p class="kicker">About</p>
+          <h2 style="margin-top:10px">Retroboom Beats</h2>
+          <p>Nigerian-born, UK-based producer blending Afrobeats, Amapiano, Afro House and Afro Soul. Made in FL Studio and Logic Pro.</p>
+          <p class="credits">Worked with Burna Boy, Victony, Bella Shmurda, T.I Blaze, DJ Big N and BadBoy Tim.</p>
+        </div>
+      </div>
+      <div class="gallery">
+        <a href="https://www.instagram.com/retroboombeats/" target="_blank" rel="noopener"><img src="img/g1.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/retroboombeats/" target="_blank" rel="noopener"><img src="img/g2.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/retroboombeats/" target="_blank" rel="noopener"><img src="img/g3.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/retroboombeats/" target="_blank" rel="noopener"><img src="img/g4.jpg" alt="" loading="lazy"></a>
+      </div>
+      <p class="ig-link"><a href="https://www.instagram.com/retroboombeats/" target="_blank" rel="noopener">@retroboombeats on Instagram</a></p>
     </div>
   </section>
 
