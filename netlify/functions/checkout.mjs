@@ -25,7 +25,7 @@ export default safe(async (req) => {
       price_data: {
         currency: CURRENCY,
         unit_amount: free.has(i) ? 0 : tier.price * 100,
-        product_data: { name: `${beat.title} (${tier.name})${free.has(i) ? ' · free with bundle' : ''}` },
+        product_data: { tax_code: 'txcd_10000000', name: `${beat.title} (${tier.name})${free.has(i) ? ' · free with bundle' : ''}` },
       },
     };
   });
