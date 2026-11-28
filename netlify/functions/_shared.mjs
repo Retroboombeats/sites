@@ -9,7 +9,8 @@ export const TIERS = {
   unl:   { name: 'Unlimited', price: 199, files: ['beat.mp3', 'beat.wav', 'stems.zip'], needsStems: true },
 };
 
-export const stripe = () => new Stripe(process.env.STRIPE_SECRET_KEY);
+// The account uses Stripe Managed Payments, which needs API version 2025-03-31.basil or later.
+export const stripe = () => new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: '2025-03-31.basil' });
 
 // The site's own address, taken from the incoming request so it keeps working when the domain changes.
 export const siteUrl = (req) => (req ? new URL(req.url).origin : (process.env.URL || process.env.SITE_URL || '')).replace(/\/$/, '');
