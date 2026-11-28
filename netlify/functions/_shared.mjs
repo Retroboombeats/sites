@@ -32,5 +32,5 @@ export const json = (status, body) => new Response(JSON.stringify(body), { statu
 
 // Wraps a handler so errors return a short message instead of a stack trace.
 export const safe = (fn) => async (req) => {
-  try { return await fn(req); } catch (e) { console.error(e); return json(500, { error: 'Something went wrong. Please try again.' }); }
+  try { return await fn(req); } catch (e) { console.error(e); return json(500, { error: 'Something went wrong. Please try again.', detail: String(e && e.message || e).slice(0, 160) }); }
 };
