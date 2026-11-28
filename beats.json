@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "simple-sweet",
+    "title": "Simple & Sweet",
+    "genre": "Afrobeats",
+    "bpm": 104,
+    "key": "A min",
+    "tags": [
+      "afrobeats",
+      "afrobeat",
+      "afro type beat",
+      "afropop",
+      "naija"
+    ],
+    "art": "beats/simple-sweet/art.jpg",
+    "preview": "beats/simple-sweet/preview.mp3",
+    "released": "2026-11-28",
+    "stems": false
+  }
+]
