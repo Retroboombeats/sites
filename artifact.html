@@ -72,23 +72,6 @@ nav.main a:hover { color: var(--muted); }
 .hero .ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
 .hero-photo { position: relative; margin: 0; overflow: hidden; aspect-ratio: 4 / 5; background: var(--soft); border-radius: 22px; border: 1px solid var(--line); }
 .hero-img { width: 100%; height: 110%; margin-top: -5%; object-fit: cover; object-position: 50% 30%; display: block; will-change: transform; }
-.car-frame { position: relative; margin: 0 auto; overflow: hidden; aspect-ratio: 4 / 5; max-width: 440px; background: var(--soft); border-radius: 22px; border: 1px solid var(--line); }
-.slides { position: absolute; inset: 0; }
-.slide { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
-.slide.on { opacity: 1; z-index: 1; }
-.slide img, .slide video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block; transform: scale(1.06); transition: transform 7s linear; }
-.slide.on img, .slide.on video { transform: scale(1); }
-.slide video { object-position: 50% 50%; }
-.car-btn { position: absolute; top: 50%; z-index: 3; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; border: 1px solid #ffffff40; background: #0000004d; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .3s, background .2s; backdrop-filter: blur(6px); }
-.car-btn.prev { left: 12px; } .car-btn.next { right: 12px; }
-.car-frame:hover .car-btn, .car-btn:focus-visible { opacity: 1; }
-.car-btn:hover { background: #000000a0; }
-.dots { position: absolute; left: 0; right: 0; bottom: 12px; z-index: 3; display: flex; justify-content: center; gap: 6px; }
-.dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 4px; background: #ffffff66; cursor: pointer; transition: width .35s, background .35s; }
-.dots button[aria-current="true"] { width: 22px; background: #fff; }
-.car-tag { position: absolute; left: 12px; top: 12px; z-index: 3; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; background: #00000066; color: #fff; padding: 5px 10px; border-radius: 999px; backdrop-filter: blur(6px); }
-@media (hover: none) { .car-btn { opacity: .85; } }
-@media (prefers-reduced-motion: reduce) { .slide, .slide img, .slide video { transition: none; transform: none; } }
 @media (max-width: 760px) { .hero .wrap { grid-template-columns: 1fr; } .hero-photo { aspect-ratio: 4 / 5; max-width: 460px; } }
 @media (max-width: 420px) { .stats div { padding: 12px; } .stats small { font-size: 11px; } .hero .btn { padding: 12px 20px; } }
 
@@ -321,17 +304,6 @@ header.top.scrolled { box-shadow: 0 6px 24px #0000000f; }
     </div>
   </section>
 
-  <section id="gallery">
-    <div class="wrap">
-      <div class="sec-head"><p class="kicker">Gallery</p><h2>In the <em>studio</em></h2></div>
-      <figure class="car-frame" id="carousel" aria-roledescription="carousel" aria-label="Photos and videos of Retroboom Beats">
-        <div class="slides" id="slides"></div>
-        <span class="car-tag" id="carTag">In the studio</span>
-        <button class="car-btn prev" type="button" aria-label="Previous">‹</button><button class="car-btn next" type="button" aria-label="Next">›</button>
-        <div class="dots" id="dots"></div>
-      </figure>
-    </div>
-  </section>
 </main>
 
 <footer><div class="wrap">© 2026 Retroboom Beats</div></footer>
@@ -500,52 +472,6 @@ header.top.scrolled { box-shadow: 0 6px 24px #0000000f; }
     if (Array.isArray(list) && list.length) { BEATS = list.slice().sort((a, b) => String(b.released || '').localeCompare(String(a.released || ''))); renderChips(); renderBeats(); renderCart(); }
   }).catch(() => {});
 
-  /* Gallery carousel after Work with me: studio photos, session videos and off-duty shots */
-  const SLIDES = [
-    { src: 'studio-1', tag: 'In the studio' }, { src: 'video-1', video: true, tag: 'In the studio' },
-    { src: 'studio-2', tag: 'In the studio' }, { src: 'cafe-1', tag: 'Off duty' },
-    { src: 'video-2', video: true, tag: 'In session' }, { src: 'studio-3', tag: 'In the studio' },
-    { src: 'studio-4', tag: 'In the studio' }, { src: 'cafe-3', tag: 'Off duty' },
-    { src: 'video-3', video: true, tag: 'In session' }, { src: 'studio-5', tag: 'In the studio' },
-    { src: 'cafe-4', tag: 'Off duty' }, { src: 'studio-6', tag: 'In the studio' },
-  ];
-  const calmCar = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  $('#slides').innerHTML = SLIDES.map((m, i) => `<div class="slide${i ? '' : ' on'}" aria-hidden="${i ? 'true' : 'false'}">${m.video
-    ? `<video src="img/hero/${m.src}.mp4" poster="img/hero/${m.src}.jpg" muted playsinline preload="none" aria-label="Retroboom Beats in the studio"></video>`
-    : `<img src="img/hero/${m.src}.jpg" alt="" loading="lazy">`}</div>`).join('');
-  $('#dots').innerHTML = SLIDES.map((_, i) => `<button type="button" aria-label="Show ${i + 1} of ${SLIDES.length}" aria-current="${!i}"></button>`).join('');
-  const slideEls = [...document.querySelectorAll('#slides .slide')], dotEls = [...document.querySelectorAll('#dots button')];
-  let cur = 0, timer = null, paused = false;
-  const go = n => {
-    const prev = slideEls[cur].querySelector('video'); if (prev) prev.pause();
-    cur = (n + SLIDES.length) % SLIDES.length;
-    slideEls.forEach((el, i) => { el.classList.toggle('on', i === cur); el.setAttribute('aria-hidden', i !== cur); });
-    dotEls.forEach((d, i) => d.setAttribute('aria-current', i === cur));
-    $('#carTag').textContent = SLIDES[cur].tag;
-    const v = slideEls[cur].querySelector('video');
-    if (v) { v.currentTime = 0; v.play().catch(() => {}); }
-    schedule();
-  };
-  const schedule = () => {
-    clearTimeout(timer); if (calmCar || paused || !inView) return;
-    const v = slideEls[cur].querySelector('video');
-    timer = setTimeout(() => go(cur + 1), v ? 9000 : 5000);
-  };
-  document.querySelector('#carousel .prev').addEventListener('click', () => go(cur - 1));
-  document.querySelector('#carousel .next').addEventListener('click', () => go(cur + 1));
-  $('#dots').addEventListener('click', e => { const i = dotEls.indexOf(e.target); if (i >= 0) go(i); });
-  const car = $('#carousel');
-  car.addEventListener('mouseenter', () => { paused = true; clearTimeout(timer); });
-  car.addEventListener('mouseleave', () => { paused = false; schedule(); });
-  let x0 = null;
-  car.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-  car.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); x0 = null; });
-  let inView = false;
-  const startStop = () => { if (inView && !document.hidden) { const v = slideEls[cur].querySelector('video'); if (v) v.play().catch(() => {}); schedule(); } else { clearTimeout(timer); const v = slideEls[cur].querySelector('video'); if (v) v.pause(); } };
-  document.addEventListener('visibilitychange', startStop);
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => { inView = es[0].isIntersecting; startStop(); }, { threshold: .3 }).observe(car);
-  else { inView = true; schedule(); }
-
   /* Credits: all-time Spotify streams on each artist's profile (kworb.net), and Clinton's own from his Spotify page. Update by hand. */
   const STATS_DATE = '29 Nov 2026';
   const MY_STREAMS = 261596;
@@ -600,7 +526,7 @@ header.top.scrolled { box-shadow: 0 6px 24px #0000000f; }
     document.documentElement.classList.add('anim');
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); e.target.querySelectorAll('.cnt').forEach(countUp); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
     const reveal = () => {
-      ['.sec-head', '.filters', '.ranks-note', '.sc-row', '.plans-note', '.car-frame', '.socials'].forEach(sel => document.querySelectorAll(sel).forEach(el => el.classList.add('rv')));
+      ['.sec-head', '.filters', '.ranks-note', '.sc-row', '.plans-note', '.socials'].forEach(sel => document.querySelectorAll(sel).forEach(el => el.classList.add('rv')));
       ['.ranks .rank', '.beats > .beat', '.tracks > .track', '.plans > .plan'].forEach(sel => document.querySelectorAll(sel).forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--d', (i % 4) * 0.09 + 's'); }));
       document.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el));
     };
