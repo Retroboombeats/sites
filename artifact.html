@@ -489,7 +489,10 @@ header.top.scrolled { box-shadow: 0 6px 24px #0000000f; }
   const top = Math.max(...ARTISTS.map(a => a.streams)), all = ARTISTS.reduce((t, a) => t + a.streams, 0);
   $('#ranks').innerHTML = ARTISTS.map((a, i) => `<li><a class="rank" href="https://open.spotify.com/artist/${a.id}" target="_blank" rel="noopener"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="pic"><img src="https://i.scdn.co/image/${a.img}" alt="" loading="lazy" width="56" height="56"></span><b>${esc(a.name)}</b><span class="v"><span class="cnt" data-to="${a.streams}">${short(a.streams)}</span><small>${a.streams.toLocaleString('en-US')}</small></span><span class="bar"><i style="--w:${Math.max(3, Math.sqrt(a.streams / top) * 100).toFixed(1)}%"></i></span></a></li>`).join('');
   $('#ranks-note').textContent = `All-time Spotify streams on each artist's profile, as of ${STATS_DATE}.`;
-  $('#stats').innerHTML = [[short(MY_STREAMS), 'My Spotify streams'], [short(all), "Streams of artists I've worked with"], [ARTISTS.length, 'Major artists']].map(([b, t]) => `<div><b>${b}</b><small>${t}</small></div>`).join('');
+  $('#stats').innerHTML = [[short(MY_STREAMS), 'My Spotify streams'], [short(all), "Streams of artists I've worked with"], [ARTISTS.length, 'Major artists']].map(([b, t], i) => `<div><b class="cnt" data-to="${[MY_STREAMS, all, ARTISTS.length][i]}">${b}</b><small>${t}</small></div>`).join('');
+  /* Numbers count up from zero on every page load (credits rows count when scrolled into view) */
+  const countUp = el => { const to = +el.dataset.to, t0 = performance.now(), dur = 1600; el.textContent = short(0); const tick = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = short(Math.round(to * e)); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
+  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { document.querySelectorAll('#stats .cnt').forEach(el => { el.textContent = short(0); setTimeout(() => countUp(el), 450); }); }
 
   /* Type play: split headings into letters and taglines into words (screen readers get the plain text) */
   if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
@@ -523,7 +526,6 @@ header.top.scrolled { box-shadow: 0 6px 24px #0000000f; }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   if (!calm && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('anim');
-    const countUp = el => { const to = +el.dataset.to, t0 = performance.now(), dur = 1400; const tick = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = short(Math.round(to * e)); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); e.target.querySelectorAll('.cnt').forEach(countUp); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
     const reveal = () => {
       ['.sec-head', '.filters', '.ranks-note', '.sc-row', '.plans-note', '.socials'].forEach(sel => document.querySelectorAll(sel).forEach(el => el.classList.add('rv')));
