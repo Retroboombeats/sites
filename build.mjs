@@ -37,9 +37,13 @@ if (existsSync('beats')) {
     }
   }
 }
-// Site photos (img/hero.jpg, about.jpg, g1-g4.jpg).
-if (existsSync('img')) {
-  mkdirSync(`${out}/img`, { recursive: true });
-  for (const f of readdirSync('img')) if (/\.(jpe?g|png|webp)$/i.test(f)) copyFileSync(`img/${f}`, `${out}/img/${f}`);
-}
+// Site photos and short videos in img/ (including img/hero/ for the carousel).
+const copyMedia = dir => {
+  mkdirSync(`${out}/${dir}`, { recursive: true });
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    if (e.isDirectory()) copyMedia(`${dir}/${e.name}`);
+    else if (/\.(jpe?g|png|webp|mp4)$/i.test(e.name)) copyFileSync(`${dir}/${e.name}`, `${out}/${dir}/${e.name}`);
+  }
+};
+if (existsSync('img')) copyMedia('img');
 console.log('Built site into ./public');
