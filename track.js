@@ -1,7 +1,7 @@
 /* Ads tracking for retroboombeats.com: Meta Pixel and Google tag, loaded only after the visitor accepts cookies.
    To switch on, paste the IDs below. Leave an ID empty to keep that service off. */
 window.RBB_TRACK = {
-  META_PIXEL_ID: '',          // Meta Events Manager > Data sources > your pixel, e.g. '123456789012345'
+  META_PIXEL_ID: '29308015032186687',        // Meta Events Manager > Data sources > your pixel, e.g. '123456789012345'
   GOOGLE_TAG_ID: '',          // Google Ads > Tools > Google tag, e.g. 'AW-123456789' (or a GA4 'G-XXXXXXX')
   GOOGLE_PURCHASE_LABEL: '',  // Google Ads > Goals > Conversions > your purchase action > Tag setup, the part after the slash
 };
@@ -46,7 +46,7 @@ window.RBB_TRACK = {
     const d = document.createElement('div');
     d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Cookie choice');
     d.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:520px;margin:0 auto;background:#151517;color:#f4f4f2;border:1px solid #ffffff26;border-radius:14px;padding:16px 18px;font:14px/1.5 "Wix Madefor Text",Arial,sans-serif;box-shadow:0 12px 40px #0008;display:flex;gap:14px;align-items:center;flex-wrap:wrap';
-    d.innerHTML = '<span style="flex:1 1 240px">We use cookies from Meta and Google to measure our ads. Is that OK?</span><span style="display:flex;gap:8px"><button type="button" data-c="no" style="font:inherit;padding:8px 14px;border-radius:999px;border:1px solid #ffffff40;background:none;color:inherit;cursor:pointer">No thanks</button><button type="button" data-c="yes" style="font:inherit;padding:8px 16px;border-radius:999px;border:0;background:#f4f4f2;color:#0a0a0b;cursor:pointer;font-weight:600">Accept</button></span>';
+    d.innerHTML = '<span style="flex:1 1 240px">We use Meta cookies to measure our ads. Is that OK?</span><span style="display:flex;gap:8px"><button type="button" data-c="no" style="font:inherit;padding:8px 14px;border-radius:999px;border:1px solid #ffffff40;background:none;color:inherit;cursor:pointer">No thanks</button><button type="button" data-c="yes" style="font:inherit;padding:8px 16px;border-radius:999px;border:0;background:#f4f4f2;color:#0a0a0b;cursor:pointer;font-weight:600">Accept</button></span>';
     d.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; set(b.dataset.c); d.remove(); if (b.dataset.c === 'yes') load(); else q.length = 0; });
     document.body.appendChild(d);
   }
