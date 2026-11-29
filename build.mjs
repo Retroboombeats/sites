@@ -25,6 +25,7 @@ ${src.slice(cut)}
 `;
 writeFileSync(`${out}/index.html`, page);
 copyFileSync('success.html', `${out}/success.html`);
+copyFileSync('track.js', `${out}/track.js`);
 
 writeFileSync(`${out}/beats.json`, existsSync('beats.json') ? readFileSync('beats.json') : '[]');
 const PUBLIC = new Set(['art.jpg', 'preview.mp3']);
