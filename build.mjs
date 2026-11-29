@@ -37,4 +37,9 @@ if (existsSync('beats')) {
     }
   }
 }
+// Site photos (img/hero.jpg, about.jpg, g1-g4.jpg).
+if (existsSync('img')) {
+  mkdirSync(`${out}/img`, { recursive: true });
+  for (const f of readdirSync('img')) if (/\.(jpe?g|png|webp)$/i.test(f)) copyFileSync(`img/${f}`, `${out}/img/${f}`);
+}
 console.log('Built site into ./public');
