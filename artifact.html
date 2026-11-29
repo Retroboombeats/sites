@@ -326,6 +326,7 @@ header.top.scrolled { box-shadow: 0 6px 24px #0000000f; }
   </div>
 </div>
 
+<script src="track.js"></script>
 <script>
 (() => {
   /* ================= EDIT HERE =================
@@ -415,12 +416,13 @@ header.top.scrolled { box-shadow: 0 6px 24px #0000000f; }
   let licBeat = null, cart = [];
   try { cart = JSON.parse(localStorage.getItem('rbb-cart') || '[]').filter(c => BEATS.some(b => b.id === c.beat)); } catch (e) { cart = []; }
   const save = () => { try { localStorage.setItem('rbb-cart', JSON.stringify(cart)); } catch (e) {} };
+  const track = (n, d) => { try { window.rbbTrack && window.rbbTrack(n, d); } catch (e) {} };
   function openModal(el) { el.hidden = false; const f = el.querySelector('input:checked, button.x'); f && f.focus(); }
   function closeModals() { document.querySelectorAll('.overlay').forEach(o => o.hidden = true); }
   document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o || e.target.closest('[data-close]')) closeModals(); }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
   function openLicense(b) {
-    licBeat = b; $('#licTitle').textContent = b.title;
+    licBeat = b; $('#licTitle').textContent = b.title; track('ViewContent', { ids: [b.id], value: 29 });
     $('#tierList').innerHTML = TIERS.filter(t => b.stems !== false || !['stems', 'unl'].includes(t.id)).map(t => `<label class="tier"><input type="radio" name="tier" id="tier-${t.id}" value="${t.id}" ${t.id === 'wav' ? 'checked' : ''}><span>${t.name}<small>${t.pts.join(' · ')}</small></span><span>${t.price == null ? 'Offer' : '$' + t.price}</span></label>`).join('');
     updateLic(); openModal($('#licModal'));
   }
@@ -429,8 +431,9 @@ header.top.scrolled { box-shadow: 0 6px 24px #0000000f; }
   $('#tierList').addEventListener('change', updateLic);
   $('#addCart').addEventListener('click', () => {
     const t = selTier();
-    if (t.price == null) { closeModals(); $('#f-type').value = 'Exclusive beat purchase'; $('#f-msg').value = `Exclusive rights to "${licBeat.title}". My offer: `; location.hash = 'contact'; return; }
+    if (t.price == null) { closeModals(); window.open('https://ig.me/m/retroboombeats', '_blank', 'noopener'); return; }
     cart = cart.filter(c => c.beat !== licBeat.id); cart.push({ beat: licBeat.id, tier: t.id }); save(); closeModals(); openCart();
+    track('AddToCart', { ids: [licBeat.id], value: t.price });
   });
   function renderCart() {
     $('#cartCount').textContent = cart.length;
@@ -450,6 +453,7 @@ header.top.scrolled { box-shadow: 0 6px 24px #0000000f; }
   $('#cartBtn').addEventListener('click', openCart);
   $('#checkout').addEventListener('click', async () => {
     if (!LIVE) { $('#checkoutNote').hidden = false; return; }
+    track('InitiateCheckout', { ids: cart.map(c => c.beat), value: +($('#cartTotal').textContent.replace(/[^0-9.]/g, '')) || 0 });
     const btn = $('#checkout'), label = btn.textContent; btn.disabled = true; btn.textContent = 'Opening secure checkout…';
     try {
       const r = await fetch('/.netlify/functions/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: cart }) });

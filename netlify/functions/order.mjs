@@ -5,7 +5,7 @@ export async function paidCart(sessionId) {
   if (!/^cs_[A-Za-z0-9_]+$/.test(sessionId || '')) return null;
   const s = await stripe().checkout.sessions.retrieve(sessionId);
   if (s.payment_status !== 'paid' && s.amount_total !== 0) return null;
-  return { cart: JSON.parse(s.metadata.cart || '[]'), email: s.customer_details?.email || '' };
+  return { cart: JSON.parse(s.metadata.cart || '[]'), email: s.customer_details?.email || '', total: (s.amount_total || 0) / 100, currency: s.currency || 'usd' };
 }
 
 export default safe(async (req) => {
@@ -15,6 +15,8 @@ export default safe(async (req) => {
   const beats = await loadBeats(req);
   return json(200, {
     email: order.email,
+    total: order.total,
+    currency: order.currency,
     items: order.cart.map(([beatId, tierId]) => ({
       beat: beatId,
       title: beats.get(beatId)?.title || beatId,
