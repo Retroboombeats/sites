@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Your beats · Retroboom Beats</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600&family=Wix+Madefor+Text:wght@400;500&display=swap">
 <style>
@@ -28,6 +29,7 @@
   <div id="items"></div>
   <p class="muted" style="margin-top:32px">Credit every release "Prod. by Retroboom Beats". Keep this page's link: your downloads work from it.</p>
 </main>
+<script src="/stats.js"></script>
 <script>
   const id = new URLSearchParams(location.search).get('session_id');
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -35,6 +37,8 @@
     .then(r => r.ok ? r.json() : Promise.reject())
     .then(o => {
       document.getElementById('h').textContent = 'Thank you. Your beats are ready.';
+      // Once per order: empty the cart and count the sale.
+      try { const k = 'rbb-counted-' + id; if (!localStorage.getItem(k)) { localStorage.removeItem('rbb-cart'); window.rbbStats && window.rbbStats('purchase', { beats: o.items.length, revenue: o.total, currency: String(o.currency).toUpperCase() }); localStorage.setItem(k, '1'); } } catch (e) {}
       document.getElementById('sub').textContent = o.email ? 'A receipt was sent to ' + o.email + '.' : '';
       document.getElementById('items').innerHTML = o.items.map(it => `<div class="item"><b>${esc(it.title)}</b><small>${esc(it.license)}</small><div class="files">${it.files.map(f => `<a href="/.netlify/functions/download?session_id=${encodeURIComponent(id)}&beat=${encodeURIComponent(it.beat)}&file=${encodeURIComponent(f)}">Download ${esc(f.replace('beat.', '').toUpperCase())}</a>`).join('')}</div></div>`).join('');
     })
