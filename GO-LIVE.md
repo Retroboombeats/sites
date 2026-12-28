@@ -5,6 +5,8 @@
 - `beats.json` and `beats/<id>/art.jpg` and `preview.mp3` are public and committed by the upload pipeline.
 - `beats/<id>/beat.mp3`, `beat.wav` and `stems.zip` are private. They go to a Cloudflare R2 bucket, never to git (see .gitignore).
 - Checkout: cart, then `/.netlify/functions/checkout`, then Stripe Checkout, then `success.html`, which lists downloads. `download` checks the order was paid and the license covers the file, then gives a 10-minute link from R2.
+- Every beat in `beats.json` gets its own page at `/beats/<id>/` when Netlify builds, plus a preview picture for shared links (`beat-page.mjs`, `build.mjs`). The build also writes `sitemap.xml` and `robots.txt`.
+- Visitor stats use Umami. They stay off until `WEBSITE_ID` is set in `stats.js`.
 - Prices are set server-side in `netlify/functions/_shared.mjs` (USD). The "Buy 2, get 1 free" deal is applied there too.
 
 ## Clinton's steps (in order)
